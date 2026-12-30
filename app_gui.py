@@ -52,7 +52,7 @@ from mytf import (
 )
 from plant_io import PlantImportError, read_plant, synthetic_grid
 
-VERSION = "v2.0-py"
+VERSION = "v2.0.1-py"
 
 
 # --------------------------------------------------------------------------

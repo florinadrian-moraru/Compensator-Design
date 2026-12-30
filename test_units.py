@@ -20,8 +20,8 @@ def test_frequency_formatting(v, expect):
 
 
 @pytest.mark.parametrize("v,expect", [
-    (2506.7, "2.5067 kR"), (156524.0, "156.52 kR"),
-    (1.2e6, "1.2 MR"), (47.0, "47 R"), (0.47, "470 mR"),
+    (2506.7, "2.5067 kΩ"), (156524.0, "156.52 kΩ"),
+    (1.2e6, "1.2 MΩ"), (47.0, "47 Ω"), (0.47, "470 mΩ"),
 ])
 def test_resistance_formatting(v, expect):
     assert fmt_ohm(v) == expect
@@ -45,7 +45,7 @@ def test_capacitance_never_uses_kilo():
 
 
 def test_zero_and_nonfinite():
-    assert fmt_ohm(0) == "0 R"
+    assert fmt_ohm(0) == "0 Ω"
     assert fmt_hz(float("nan")) == "\u2014"
     assert fmt_hz(None) == "\u2014"
     assert fmt_hz(np.inf) == "\u2014"
@@ -78,7 +78,7 @@ def test_components_are_formatted_with_units_in_order():
     c = Components({"C1": 2.459e-9, "C2": 7.8906e-11, "R2": 183.53e3})
     out = format_components(c)
     assert [t.split("=")[0].strip() for t in out] == ["C2", "C1", "R2"]
-    assert "pF" in out[0] and "nF" in out[1] and "kR" in out[2]
+    assert "pF" in out[0] and "nF" in out[1] and "kΩ" in out[2]
 
 
 def test_type3_component_set_includes_r3_and_c3():

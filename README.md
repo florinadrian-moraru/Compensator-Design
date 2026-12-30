@@ -123,8 +123,8 @@ falls outside the requested decades.
 
 ## Units
 
-Frequencies read as Hz / kHz / MHz / GHz, resistances as R / kR / MR
-(schematic shorthand), capacitances as pF / nF / uF. Input fields accept the
+Frequencies read as Hz / kHz / MHz / GHz, resistances as Ω / kΩ / MΩ,
+capacitances as pF / nF / uF. Input fields accept the
 same forms: `2.5k`, `2.5 kHz`, `1200`, `1.2 MHz`, and a decimal comma.
 
 ## Reference images

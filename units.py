@@ -1,7 +1,7 @@
 """
 units.py -- engineering-unit formatting and parsing.
 
-Frequencies as Hz/kHz/MHz/GHz, resistances as R/kR/MR (schematic shorthand),
+Frequencies as Hz/kHz/MHz/GHz, resistances as Ω/kΩ/MΩ,
 capacitances as pF/nF/uF. Kept out of the GUI module so it can be tested
 without a Qt event loop.
 
@@ -34,7 +34,7 @@ _PREFIXES = [(1e9, "G"), (1e6, "M"), (1e3, "k"), (1.0, ""),
 
 
 def fmt_eng(value, unit="", sig=5, lo=None, hi=None):
-    """Value with an engineering prefix, e.g. 2.5067 kR, 21.507 nF, 31.4 kHz.
+    """Value with an engineering prefix, e.g. 2.5067 kΩ, 21.507 nF, 31.4 kHz.
 
     `lo`/`hi` clamp which prefixes may be used, so frequencies never come out
     in mHz and capacitances never in kF.
@@ -62,8 +62,8 @@ def fmt_hz(f):
 
 
 def fmt_ohm(r):
-    """Resistance as R / kR / MR, matching schematic shorthand."""
-    return fmt_eng(r, "R", sig=5, lo=1e-3, hi=1e9)
+    """Resistance as Ω / kΩ / MΩ."""
+    return fmt_eng(r, "Ω", sig=5, lo=1e-3, hi=1e9)
 
 
 def fmt_farad(c):
